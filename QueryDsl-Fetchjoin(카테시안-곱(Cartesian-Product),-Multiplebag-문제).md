@@ -78,7 +78,7 @@
 <img width="100%" height="200" alt="image" src="https://user-images.githubusercontent.com/98382954/194720206-f560af6a-cd8c-48bf-874b-b8a11332d110.PNG">
 
 - yaml설정으로 전역적으로 batchsize를 적용한 모습이다.
-<img width="100%" height="200" alt="image" src="https://user-images.githubusercontent.com/98382954/194720229-0475b91c-7fa4-4e44-8c41-2cc283de3dcd.PNG">
+<img width="100%" height="100" alt="image" src="https://user-images.githubusercontent.com/98382954/194720229-0475b91c-7fa4-4e44-8c41-2cc283de3dcd.PNG">
 
 #### 적용된 쿼리
 - 1:N관계를 조회하는 경우 in절로 쿼리가 바뀌며 날아가 size의 개수만큼 부모의 key로 조회하여 성능 최적화를 이뤄낸 모습이다.
