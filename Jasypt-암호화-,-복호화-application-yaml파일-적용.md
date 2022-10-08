@@ -16,6 +16,26 @@
 #### 의견 결정
 - Jasypt로 yaml파일들을 암,복호화하며 CI & CD환경에 맞춰 설정 파일들을 외부에 유출되지 않게 하여 개발에만 집중 할 수 있도록 결정
 
+#### 문제 상황
+- Jasypt로 yaml파일들을 암호화 하였으나 복호화 하는 과정에서 실행,build(로컬 기준)에서 복호화 시 등록한 값들을 불러오지 못함
+- 무중단 배포 , 서버 배포 시 복호화 하는 과정에서 등록한 값들을 불러오지 못함
+
 #### 해결 과정
-- 1. 설정
+- 1. configure 설정
+<img width="100%" height="500" alt="image" src="https://user-images.githubusercontent.com/98382954/194705269-13e46059-19b8-4460-943e-f25f36793106.png">
  
+> **사진과 같이 설정 파일을 암호화 하기 위한 암호기를 IOC컨테이너 내에 @Bean으로 등록**
+
+- 2. yaml 설정
+  - yaml 설정 파일에 등록했던 빈 이름, 설정 , 암호화 당시 설정한 비밀번호를 하단과 같이 기입
+<img width="100%" height="350" alt="image" src="https://user-images.githubusercontent.com/98382954/194705202-6704bbcf-8472-494e-a9fc-d3a00c59136c.png">
+
+- 3. yaml 파일에 암호화 한 값들 ENC()안에 넣어 설정
+<img width="100%" height="100" alt="image" src="https://user-images.githubusercontent.com/98382954/194705677-6a10b3ea-aa83-4368-8561-51178a8b2524.png">
+
+- 4. yaml 파일에 암호화 한 값들을 복호화 하기 위한 Key를 환경 변수(로컬 기준), 서버 환경 변수에 등록
+<img width="100%" height="200" alt="image" src="https://user-images.githubusercontent.com/98382954/194705772-a69718c2-5a2e-4459-ad47-75a2960dfdc1.png">
+
+> **Jasypt는 설정 파일을 암호화 하기 위한 것으로 그 키 또한 외부에 유출되지 않아야 하기에 외부인이 쉽게 접근할 수 없는 곳에 보관해야 한다.**
+
+>> **복호화 하는 과정에서 로컬 , 서버가 읽어올 수 있게 환경 변수 등록하는 것으로 문제 상황을 해결하여 무중단 배포에 맞춰 구축된 환경에서<br> 개발 환경에만 집중할 수 있게 되었다.**
