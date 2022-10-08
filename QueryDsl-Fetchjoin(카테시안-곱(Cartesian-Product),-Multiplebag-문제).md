@@ -39,5 +39,50 @@
   - 1:N관계의 데이터들을 조회하게 되면 부정합 문제가 발생할 수 있는데 이때 여러개의 데이터를 조회하면 정합성 문제또한 해결할 수 없을 것이다.
 
 ##### Bag이란?
-- 
+- hibernate에서 list를 취급하는 자료구조이며 순서가 없고 중복을 허용하지 않는 자료구조 이다.(언뜻 Set과같이 보인다.)
+  - Set과같이 보이지만 hibernate에선 엄밀히 list는 bag set은 set으로 취급하니 둘은 동일하진 않다.
+
+#### 고려 사안
+- `batch size`
+- `ordercolumn`
+- `set`
+- `OrderBy`
+
+#### 의견 조율
+- batchsize의 측면
+  - batchsize를 사용하게 되면 where절의 쿼리가 날라갈때 size개수를 정해준 것 만큼 부모의 key로 자식들을 조회하게 되며 성능 최적화를 이뤄낼 수 있다.
+  - batchsize를 사용하게 됐을 때 적절한 size를 정해줘야 하는 필요성이 생기며 size에 따라 성능최적화를 보장하지 못할 수 있다.
+- ordercolumn의 측면
+  - 순서를 보장하는 list로 hibernate에서 인식되며 list의 위치(순서)값을 column을 생성시켜 저장한다.
+  - 1:N관계일때 이 순서또한 N관계의 entity들에 저장되게 된다.
+  - 순서를 보장하며 편해보이지만 N관계의 자식들은 순서를 알 수 없다 -> 1의 entity가 순서를 관리하기 때문이다.
+    - 또한 순서를 보장하기 위해 insert하는 경우 순서를 update해야해서 여러번의 쿼리가 날라가게된다. -> 이는 성능 저하로 이어질 것이다.
+    - 요소 하나가 변경되어도 순서가 보장되어야 하기 때문에 모든 순서에 update가 날아가기도 한다. -> **엄청난 성능저하로 이어짐**
+  - 또한 중간에 순서값이 없다면 null이 저장되기도 하면 이는 NPE의 원인이 된다.
+- set의 측면
+  - hibernate에선 bag클래스를 2개이상 fetchjoin하는 것이 허용되어 있지 않기에 set으로 관리한다면 이 문제에서 자유로울 수 있다.
+    - 중복을 허용하지 않기도 하기 때문인데 이 때문에 set으로 N관계들을 매핑한다면 add할 당시 equals 메소드로 같은지를 검사해야 해서 지연 로딩이 발생한다.
+  - 중복을 허용하지 않아 카테시안 곱 문제에서도 자유로울 수 있다.
+- orderby의 측면
+  - ORDER BY 절을 이용해서 컬렉션을 정렬하는 방법이다. @OrderColumn 처럼 순서용 컬럼을 매핑하지 않아도 된다.
+  - N관계를 초기화 할때 orderby의 쓰인 것에 따라 정렬하기 때문에 순서가 보장된다.
+
+#### 의견 결정
+- `ordercolumn`은 NPE와 엄청난 성능저하를 발생시키므로 적용하지 않는것으로 결정했다.
+- `batch size`는 적절한 size로 개수가 많은 N관계는 fetchjoin으로 적은 개수는 batchsize로 성능 최적화를 이뤄내는것으로 결정했다.
+- `set`은 list와 비교하여 성능 저하의 문제도 적용할 당시 알아내지 못했으나 앞으로는 성능과 결부지어 확실할 때에만 적용할 것이다.
+> **결론은 batchsize로 성능 최적화를 이뤄내 1:N관계에서 bag클래스를 fetchjoin하는것에 해결하기로 결정했다.**
+
+#### 적용된 모습
+- entity에 @Batch로 size를 조정하여 각각의 entity에 batchsize를 적용하는 모습이다.
+<img width="100%" height="200" alt="image" src="https://user-images.githubusercontent.com/98382954/194720206-f560af6a-cd8c-48bf-874b-b8a11332d110.PNG">
+
+- yaml설정으로 전역적으로 batchsize를 적용한 모습이다.
+<img width="100%" height="200" alt="image" src="https://user-images.githubusercontent.com/98382954/194720229-0475b91c-7fa4-4e44-8c41-2cc283de3dcd.PNG">
+
+#### 적용된 쿼리
+- 1:N관계를 조회하는 경우 in절로 쿼리가 바뀌며 날아가 size의 개수만큼 부모의 key로 조회하여 성능 최적화를 이뤄낸 모습이다.
+<img width="100%" height="200" alt="image" src="https://user-images.githubusercontent.com/98382954/194720278-095855e8-2ff4-4dc3-b42b-02a310f7d344.PNG">
+
+
 
