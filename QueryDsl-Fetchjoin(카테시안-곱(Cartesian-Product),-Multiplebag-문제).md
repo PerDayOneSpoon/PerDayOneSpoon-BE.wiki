@@ -85,5 +85,7 @@
 - 1:N관계를 조회하는 경우 in절로 쿼리가 바뀌며 날아가 size의 개수만큼 부모의 key로 조회하여 성능 최적화를 이뤄낸 모습이다.
 <img width="100%" height="200" alt="image" src="https://user-images.githubusercontent.com/98382954/194720278-095855e8-2ff4-4dc3-b42b-02a310f7d344.PNG">
 
+> **사진들은 Intelij 에서 썻던 코드를 일부 발췌했으며 swagger로 테스트한 사진들이다.**
+
 
 
