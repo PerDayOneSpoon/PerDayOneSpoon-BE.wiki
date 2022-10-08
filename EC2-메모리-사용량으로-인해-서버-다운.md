@@ -5,7 +5,7 @@
 <img width="100%" height="350" alt="image" src="https://user-images.githubusercontent.com/98382954/194698438-f1ccfe1e-72b7-4096-ae8e-28de610a4240.png">
    - 1 GB의 가용메모리의 프리티어 서버를 사용하는 경우 89프로의 메모리 사용량을 확인할 수 있었고 이는 곧 서버 다운 , SSH ec2 접속 불가로 이어졌다.
 
-#### 해결 방안
+#### 문제 해결 시 고려 대안 
 - EC2 인스턴스 업그레이드
 - EC2 스왑메모리 설정
 
