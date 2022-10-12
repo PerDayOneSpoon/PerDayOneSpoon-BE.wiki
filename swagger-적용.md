@@ -24,14 +24,14 @@
 
 #### 적용 과정
 - gradle에 의존성 등록
-<img width="100%" height="50" alt="image" src="https://user-images.githubusercontent.com/98382954/194711412-f419402d-9546-4681-b679-020f00d70b85.png">
+<img width="100%" height="10%" alt="image" src="https://user-images.githubusercontent.com/98382954/194711412-f419402d-9546-4681-b679-020f00d70b85.png">
 
 - 설정 클래스를 정의한 후 @Docket객체를 빈으로 등록
-<img width="100%" height="500" alt="image" src="https://user-images.githubusercontent.com/98382954/194711458-1432e682-5bce-4ea1-9279-10ab16d84d81.png">
+<img width="100%" height="70%" alt="image" src="https://user-images.githubusercontent.com/98382954/194711458-1432e682-5bce-4ea1-9279-10ab16d84d81.png">
 
 
 #### 적용 화면
 
-<img width="100%" height="550" alt="image" src="https://user-images.githubusercontent.com/98382954/194711324-d4e9b88a-3a44-47a9-a61a-155c9abcf3e0.png">
+<img width="100%" height="70%" alt="image" src="https://user-images.githubusercontent.com/98382954/194711324-d4e9b88a-3a44-47a9-a61a-155c9abcf3e0.png">
 
 
