@@ -19,4 +19,4 @@
 
 #### 적용된 모습
 
-<img width="100%" height="350" alt="image" src="https://user-images.githubusercontent.com/98382954/194711887-f62e8c6b-2db7-4b9c-93dc-cfd8261af862.png">
+<img width="100%" height="80%" alt="image" src="https://user-images.githubusercontent.com/98382954/194711887-f62e8c6b-2db7-4b9c-93dc-cfd8261af862.png">
