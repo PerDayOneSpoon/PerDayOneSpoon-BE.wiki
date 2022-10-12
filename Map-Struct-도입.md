@@ -30,12 +30,12 @@
 
 #### 적용된 모습
 - Map Struct 설정 코드
-<img width="100%" height="300" alt="image" src="https://user-images.githubusercontent.com/98382954/195336264-851b76de-fb8f-4e1d-a811-2b4afb1465c7.png">
+<img width="100%" height="70%" alt="image" src="https://user-images.githubusercontent.com/98382954/195336264-851b76de-fb8f-4e1d-a811-2b4afb1465c7.png">
 
 - 컴파일 시점에 생성된 구현체의 모습 
-<img width="100%" height="600" alt="image" src="https://user-images.githubusercontent.com/98382954/195336543-0faef914-f3c5-4712-a509-c0e6ccb9a65c.png">
+<img width="100%" height="100%" alt="image" src="https://user-images.githubusercontent.com/98382954/195336543-0faef914-f3c5-4712-a509-c0e6ccb9a65c.png">
 
 - 실제 매핑간 사용되는 모습
-<img width="100%" height="30" alt="image" src="https://user-images.githubusercontent.com/98382954/195336736-ce8ce624-007c-45a1-8538-25d15ef8306c.png">
+<img width="100%" height="5%" alt="image" src="https://user-images.githubusercontent.com/98382954/195336736-ce8ce624-007c-45a1-8538-25d15ef8306c.png">
 
 > Map Struct를 이용해 생산성과 유지보수를 향상시키는 코드를 작성할 수 있었다.
