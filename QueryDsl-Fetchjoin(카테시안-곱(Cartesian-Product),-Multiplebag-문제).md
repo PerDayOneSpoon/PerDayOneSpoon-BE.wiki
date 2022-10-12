@@ -5,7 +5,7 @@
 
 #### 문제 원인
 - hibernate는 개발자가 의도하는 것과 달리 자식의 갯수만큼 join하여 데이터를 생성시키기에 중복된 데이터가 발생된다(하단 사진)
-<img width="100%" height="500" alt="image" src="https://user-images.githubusercontent.com/98382954/194713220-9263c62d-46e3-49aa-8ff6-1f127ccb9a3b.PNG">
+<img width="100%" height="80%" alt="image" src="https://user-images.githubusercontent.com/98382954/194713220-9263c62d-46e3-49aa-8ff6-1f127ccb9a3b.PNG">
 
 #### 고려 대상
 - `distinct`
@@ -19,13 +19,13 @@
 
 #### 해결 과정
 - 인덱스를 기준으로 1:N관계의 entity들을 조회할 경우가 없는 엔티티는 Set자료구조로 바꿔 해결했다.
-<img width="100%" height="200" alt="image" src="https://user-images.githubusercontent.com/98382954/194713425-d78d2389-4d76-45ea-8d53-3858320b02ee.png">
+<img width="100%" height="50%" alt="image" src="https://user-images.githubusercontent.com/98382954/194713425-d78d2389-4d76-45ea-8d53-3858320b02ee.png">
 
 - List로 1:N관계의 있는 entity들은 fetchjoin을 하는 상황에서 distinct메소드를 사용하여 중복 데이터를 해결하였다.
-<img width="100%" height="300" alt="image" src="https://user-images.githubusercontent.com/98382954/194713473-8ab38375-fa1b-4159-a5ea-d8aaaff8d2bc.PNG">
+<img width="100%" height="70%" alt="image" src="https://user-images.githubusercontent.com/98382954/194713473-8ab38375-fa1b-4159-a5ea-d8aaaff8d2bc.PNG">
 
 #### 적용된 모습
-<img width="100%" height="500" alt="image" src="https://user-images.githubusercontent.com/98382954/194713502-00e50508-8be0-4150-84c7-cfef11fa3b4b.PNG">
+<img width="100%" height="90%" alt="image" src="https://user-images.githubusercontent.com/98382954/194713502-00e50508-8be0-4150-84c7-cfef11fa3b4b.PNG">
 
 > 적용 모습은 Intellij와 Swagger로 테스트 하는 과정으로 확인했으며 중복 데이터를 해결하였다.
 
@@ -76,14 +76,14 @@
 
 #### 적용된 모습
 - entity에 @Batch로 size를 조정하여 각각의 entity에 batchsize를 적용하는 모습이다.
-<img width="100%" height="200" alt="image" src="https://user-images.githubusercontent.com/98382954/194720206-f560af6a-cd8c-48bf-874b-b8a11332d110.PNG">
+<img width="100%" height="40%" alt="image" src="https://user-images.githubusercontent.com/98382954/194720206-f560af6a-cd8c-48bf-874b-b8a11332d110.PNG">
 
 - yaml설정으로 전역적으로 batchsize를 적용한 모습이다.
-<img width="100%" height="100" alt="image" src="https://user-images.githubusercontent.com/98382954/194720229-0475b91c-7fa4-4e44-8c41-2cc283de3dcd.PNG">
+<img width="100%" height="20%" alt="image" src="https://user-images.githubusercontent.com/98382954/194720229-0475b91c-7fa4-4e44-8c41-2cc283de3dcd.PNG">
 
 #### 적용된 쿼리
 - 1:N관계를 조회하는 경우 in절로 쿼리가 바뀌며 날아가 size의 개수만큼 부모의 key로 조회하여 성능 최적화를 이뤄낸 모습이다.
-<img width="100%" height="200" alt="image" src="https://user-images.githubusercontent.com/98382954/194720278-095855e8-2ff4-4dc3-b42b-02a310f7d344.PNG">
+<img width="100%" height="40%" alt="image" src="https://user-images.githubusercontent.com/98382954/194720278-095855e8-2ff4-4dc3-b42b-02a310f7d344.PNG">
 
 > **사진들은 Intelij 에서 썻던 코드를 일부 발췌했으며 swagger로 테스트한 사진들이다.**
 
