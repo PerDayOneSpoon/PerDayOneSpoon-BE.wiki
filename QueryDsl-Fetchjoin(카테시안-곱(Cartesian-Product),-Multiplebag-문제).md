@@ -31,7 +31,7 @@
 
 #### 문제상황 2
 - 지연 로딩시 성능 최적화를 위해 사용하는 fetchjoin의 경우 1:N관계로 엮여있는 entity들을 2개이상 fetchjoin할 수 없다.
-<img width="100%" height="100### " alt="image" src="https://user-images.githubusercontent.com/98382954/194713591-973cb49c-88b7-4534-b0a8-e776ba8f82ad.PNG">
+<img width="100%" height="100% " alt="image" src="https://user-images.githubusercontent.com/98382954/194713591-973cb49c-88b7-4534-b0a8-e776ba8f82ad.PNG">
 
 #### 문제 원인
 - hibernate는 두개 이상 bag클래스에 fetchjoin하는것을 허용하지 않고 있기 때문에 생긴 문제이다.
