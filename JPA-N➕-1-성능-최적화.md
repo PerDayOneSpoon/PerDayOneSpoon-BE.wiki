@@ -18,12 +18,12 @@
 - jpa n+1문제는 자주 쓰이는 것들은 EAGER로 한번에 조회하거나 지연로딩을 시도하여 fetchjoin으로 한방 조인하여 성능 최적화를 이루는 것이 맞다고 생각해 결정했다.
 
 #### 적용된 모습
-<img width="100%" height="350" alt="image" src="https://user-images.githubusercontent.com/98382954/194712509-41ab1274-612d-42a2-92c9-6722cb308853.png">
+<img width="100%" height="300" alt="image" src="https://user-images.githubusercontent.com/98382954/194712509-41ab1274-612d-42a2-92c9-6722cb308853.png">
 
 #### fetchjoin이 걸려있지 않아 지연로딩시 N+1쿼리가 날아가는 모습
-<img width="100%" height="200" alt="image" src="https://user-images.githubusercontent.com/98382954/194712554-33d981fb-27b1-44c5-ab6f-a2ef2a5b34a0.PNG">
+<img width="100%" height="250" alt="image" src="https://user-images.githubusercontent.com/98382954/194712554-33d981fb-27b1-44c5-ab6f-a2ef2a5b34a0.PNG">
 
 #### fetchjoin으로 N+1쿼리를 해결한 모습
-<img width="100%" height="100" alt="image" src="https://user-images.githubusercontent.com/98382954/194712577-bbed562a-74ca-4213-8013-9dfa26483860.PNG">
+<img width="100%" height="150" alt="image" src="https://user-images.githubusercontent.com/98382954/194712577-bbed562a-74ca-4213-8013-9dfa26483860.PNG">
 
 > **QueryDsl의 fetchjoin을 사용하여 JPA N+1성능 최적화를 이뤄낼 수 있었다.**
