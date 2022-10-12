@@ -33,10 +33,10 @@
 
 #### 문제 상황
 - 로컬 , ubuntu 서버 배포환경에서 통신이 성공했던 SSE가 무중단 배포환경에서 통신이 되지 않는 경우가 발생(하단 사진)
-<img width="100%" height="150" alt="image" src="https://user-images.githubusercontent.com/98382954/194707474-dc57eeb7-b56d-4dd5-b1fc-3bebec08a66f.png">
+<img width="100%" height="100%" alt="image" src="https://user-images.githubusercontent.com/98382954/194707474-dc57eeb7-b56d-4dd5-b1fc-3bebec08a66f.png">
 
 #### 해결 과정
 - 엔진엑스를 사용한 리버스 프록시 환경에선 SSE를 사용하기 위해 버퍼링 옵션을 해제해야 했는데 하지 않아 생긴 문제였다.
   - buffering option은 버퍼가 제공하는 메모리 영역에 응답 데이터를 저장하여 응답하는 형태로 이것이 SSE의 실시간 특성을 깨뜨리기 때문에 생기는 문제이며<br>
     해제하게되면 응답을 곧바로 Client에게 보내줄 수 있기 때문에 해결되는 문제이다.
-<img width="100%" height="75" alt="image" src="https://user-images.githubusercontent.com/98382954/194707631-b1b9e404-f57f-4aa7-b7cc-3ecc30d208d1.png">
+<img width="100%" height="10%" alt="image" src="https://user-images.githubusercontent.com/98382954/194707631-b1b9e404-f57f-4aa7-b7cc-3ecc30d208d1.png">
